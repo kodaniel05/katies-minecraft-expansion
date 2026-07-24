@@ -1,0 +1,43 @@
+package com.examplcom.katie.katiesexpansione.item;
+
+import java.util.function.Function;
+
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+
+public final class ModItems {
+    public static final FoodProperties BLUEBERRY_FOOD =
+            new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.3f)
+                    .build();
+
+    public static final Item BLUEBERRY = register(
+            ModItemIds.BLUEBERRY,
+            Item::new,
+            new Item.Properties().food(BLUEBERRY_FOOD)
+    );
+
+    private ModItems() {
+    }
+
+    public static Item register(
+            ResourceKey<Item> itemKey,
+            Function<Item.Properties, Item> itemFactory,
+            Item.Properties properties
+    ) {
+        Item item = itemFactory.apply(properties.setId(itemKey));
+        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
+        return item;
+    }
+
+    public static void initialize() {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+                .register(entries -> entries.accept(BLUEBERRY));
+    }
+}
