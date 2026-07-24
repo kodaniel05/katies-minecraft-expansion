@@ -17,10 +17,22 @@ public final class ModItems {
                     .saturationModifier(0.3f)
                     .build();
 
+    public static final FoodProperties GRAPES_FOOD =
+            new FoodProperties.Builder()
+                    .nutrition(2)
+                    .saturationModifier(0.2f)
+                    .build();
+
     public static final Item BLUEBERRY = register(
             ModItemIds.BLUEBERRY,
             Item::new,
             new Item.Properties().food(BLUEBERRY_FOOD)
+    );
+
+    public static final Item GRAPES = register(
+            ModItemIds.GRAPES,
+            Item::new,
+            new Item.Properties().food(GRAPES_FOOD)
     );
 
     private ModItems() {
@@ -38,6 +50,9 @@ public final class ModItems {
 
     public static void initialize() {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
-                .register(entries -> entries.accept(BLUEBERRY));
+                .register(entries -> {
+                    entries.accept(BLUEBERRY);
+                    entries.accept(GRAPES);
+                });
     }
 }

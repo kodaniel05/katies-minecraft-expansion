@@ -8,6 +8,7 @@ import net.minecraft.world.item.Item;
 
 public final class ModItemIds {
     public static final ResourceKey<Item> BLUEBERRY = create("blueberry");
+    public static final ResourceKey<Item> GRAPES = create("grapes");
 
     private ModItemIds() {
     }
