@@ -1,6 +1,7 @@
 package com.examplcom.katie.katiesexpansione;
 
 import com.examplcom.katie.katiesexpansione.item.ModItems;
+import com.examplcom.katie.katiesexpansione.entity.ModEntityTypes;
 
 import net.fabricmc.api.ModInitializer;
 
@@ -19,6 +20,7 @@ public class KatieSMinecraftExpansion implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModEntityTypes.initialize();
 		ModItems.initialize();
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.

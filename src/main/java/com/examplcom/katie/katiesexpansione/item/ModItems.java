@@ -1,5 +1,7 @@
 package com.examplcom.katie.katiesexpansione.item;
 
+import com.examplcom.katie.katiesexpansione.entity.ModEntityTypes;
+
 import java.util.function.Function;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
@@ -9,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 
 public final class ModItems {
     public static final FoodProperties BLUEBERRY_FOOD =
@@ -35,6 +38,12 @@ public final class ModItems {
             new Item.Properties().food(GRAPES_FOOD)
     );
 
+    public static final Item RACCOON_SPAWN_EGG = register(
+            ModItemIds.RACCOON_SPAWN_EGG,
+            SpawnEggItem::new,
+            new Item.Properties().spawnEgg(ModEntityTypes.RACCOON)
+    );
+
     private ModItems() {
     }
 
@@ -54,5 +63,8 @@ public final class ModItems {
                     entries.accept(BLUEBERRY);
                     entries.accept(GRAPES);
                 });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS)
+                .register(entries -> entries.accept(RACCOON_SPAWN_EGG));
     }
 }

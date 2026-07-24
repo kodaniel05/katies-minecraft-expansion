@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 public final class ModItemIds {
     public static final ResourceKey<Item> BLUEBERRY = create("blueberry");
     public static final ResourceKey<Item> GRAPES = create("grapes");
+    public static final ResourceKey<Item> RACCOON_SPAWN_EGG = create("raccoon_spawn_egg");
 
     private ModItemIds() {
     }

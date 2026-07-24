@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "katies-minecraft-expansion:item/raccoon_spawn_egg"
+  }
+}
